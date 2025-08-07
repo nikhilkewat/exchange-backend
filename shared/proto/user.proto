@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+package user;
+
+service user_service {
+  rpc register(RegisterUserRequest) returns (AuthResponse);
+  rpc validate(LoginRequest) returns (AuthResponse);
+  rpc register_new_user(RegisterNewUserRequest) returns (AuthResponse);
+  rpc update_mfa_status(UpdateMFAStatusReq) returns (AuthResponse);
+  rpc user_role_mapping(UserId) returns (AuthResponse);
+  rpc user_roles(UserId)  returns (UserRoleResponse);
+  rpc create_users(CreateUserRequest) returns (CreateUsersResponse);
+  rpc get_users(Getusers)returns(GetUsersResponse);
+}
+
+message Getusers{
+  int32 page =1;
+  int32 limit =2;
+  string term = 3;
+}
+
+message GetUsersResponse{
+  bool status = 1;
+  int32 statusCode = 2;
+  string message = 3;
+  repeated SuccessData authResponse = 4;
+}
+
+message CreateUsersResponse {
+  repeated string user_ids = 1;
+}
+
+message UserCredentials {
+  string email = 1 ;
+  string password = 2 ;
+}
+
+message CreateUserRequest{
+  repeated UserCredentials users = 1 ;
+}
+
+message RegisterUserRequest {
+  string email = 1;
+  string password = 2;
+  string name = 3;
+}
+
+message RegisterNewUserRequest {
+  string id = 1;
+  string email = 2;
+  string password = 3;
+  string firstName = 4;
+  string role = 5;
+  string provider = 6;
+  string providerId = 7;
+  string referralCode = 8;
+  int32 countryId = 9;
+  string phone = 10;
+  string dateOfBirth = 11;
+  bool acceptedTerms = 12;
+  string lastName = 13;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message AuthResponse {
+  bool status = 1;
+  int32 statusCode = 2;
+  string message = 3;
+  SuccessData data = 4;
+}
+
+message UserRoleResponse{
+  repeated string roles = 1;
+}
+
+message SuccessData {
+  string id = 3;
+  string email = 1;
+  string firstName = 2;
+  string lastName = 4;
+  string password = 5;
+  repeated string roles = 6;
+  string isVerified = 7;
+  string dateOfBirth = 8;
+  string docType = 9;
+  bool isBlocked = 10;
+  string docSubmissionDate = 11;
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  bool isValid = 1;
+  string userId = 2;
+}
+
+message UpdateMFAStatusReq {
+  string email = 1;
+  string mfaSecret = 2;
+}
+
+message UserId {
+  string userId = 1;
+}

@@ -1,0 +1,242 @@
+{
+	"info": {
+		"_postman_id": "0de3a2ed-2aa8-4a7f-a1ad-4a46846cfbaf",
+		"name": "ME2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "14829935"
+	},
+	"item": [
+		{
+			"name": "place limit order",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNzE4OTAyMi03OWQ2LTQyNzAtOTdhNS1kYjc0MTFmYmY3ZTYiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3NDUwNTE3MzQsImV4cCI6MTc0NTA1NTMzNH0.-KTe5Kgvkt6y-g5U3iMt4ZEFwiSaxgqaqw2iymbMG-o",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"user_id\": 1,\n    \"type\": \"LIMIT\",\n    \"bid\": true ,\n    \"size\": 10.0,\n    \"price\": 100.0,\n    \"market\": \"ETH\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/order",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"order"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "place Market order",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNzE4OTAyMi03OWQ2LTQyNzAtOTdhNS1kYjc0MTFmYmY3ZTYiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3NDUwNTE3MzQsImV4cCI6MTc0NTA1NTMzNH0.-KTe5Kgvkt6y-g5U3iMt4ZEFwiSaxgqaqw2iymbMG-o",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"user_id\": 2,\n    \"type\": \"MARKET\",\n    \"bid\": false,\n    \"size\": 5.0,\n    \"price\": 100,\n    \"market\": \"ETH\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/order",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"order"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get order book",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNzE4OTAyMi03OWQ2LTQyNzAtOTdhNS1kYjc0MTFmYmY3ZTYiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3NDUwNTE3MzQsImV4cCI6MTc0NTA1NTMzNH0.-KTe5Kgvkt6y-g5U3iMt4ZEFwiSaxgqaqw2iymbMG-o",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/book/ETH",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"book",
+						"ETH"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get order for user",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/order/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"order",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get best Bid",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNzE4OTAyMi03OWQ2LTQyNzAtOTdhNS1kYjc0MTFmYmY3ZTYiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3NDUwMzk2NzMsImV4cCI6MTc0NTA0MzI3M30.xi2NTb_JX4cdyFIa2ty1eKhUH_yVQXVoCh-NSSvnUuA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/book/ETH/bid",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"book",
+						"ETH",
+						"bid"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get best ask",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/book/ETH/ask",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"book",
+						"ETH",
+						"ask"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Order",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNzE4OTAyMi03OWQ2LTQyNzAtOTdhNS1kYjc0MTFmYmY3ZTYiLCJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3NDUwNTE3MzQsImV4cCI6MTc0NTA1NTMzNH0.-KTe5Kgvkt6y-g5U3iMt4ZEFwiSaxgqaqw2iymbMG-o",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/order/17",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"order",
+						"17"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

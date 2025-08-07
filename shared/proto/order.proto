@@ -1,0 +1,233 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "xchange-order-book/shared/orders";
+
+service order_service {
+  rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse);
+  rpc GetOrders(GetOrdersRequest) returns (GetOrdersResponse);
+  rpc GetOrderBook(GetOrderBookRequest) returns (OrderBookData);
+  rpc CancelOrder(CancelOrderRequest) returns (CancelOrderResponse);
+  rpc GetBestBid(GetBestBidRequest) returns (Order);
+  rpc GetBestAsk(GetBestAskRequest) returns (Order);
+  rpc GetCandlesticks(GetCandlesticksRequest) returns (CandlestickResponse);
+  rpc OldGetCandlesticks(GetCandlesticksRequest) returns (CandlestickResponse);
+  rpc GetOrderDetails(OrderId) returns(OrderDetails);
+  rpc GetMarketLastTrade(Market) returns (OrderDetails);
+  rpc GetTradesByMarket(GetTradesByMarketParams)returns(GetTradesByMarketResponse);
+}
+
+message GetTradesByMarketResponse {
+  repeated TradeQuery trades = 1;
+}
+
+message GetTradesByMarketParams{
+string market = 1;
+ string startTime = 2;
+ string endTime =3;
+}
+
+message Market{
+string  market = 4;
+}
+
+message OrderDetails{
+string id = 1;
+string  user_id = 2;
+double  originalSize = 3;
+string  market = 4;
+string  orderType= 5;
+float stopPrice = 6;
+bool bid = 7;
+double size = 8;
+float price = 9;
+string  timestamp = 10;
+string  status = 11;
+string orderTimestamp = 12;
+}
+
+message OrderId{
+  string orderId=1;
+}
+
+message PlaceOrderRequest {
+  string user_id = 1;
+  string market = 2;
+  OrderType type = 3;
+  bool bid = 4;
+  double size = 5;
+  double price = 6;
+  double stop_price = 9;
+}
+
+message PlaceOrderResponse {
+  string order_id = 1;
+}
+
+enum OrderType {
+  LIMIT = 0;
+  MARKET = 1;
+  STOP_MARKET = 2; 
+  STOP_LIMIT = 3;
+}
+
+
+message Order {
+  string id = 1;
+  string user_id = 2;
+  string market = 3;
+  OrderType orderType = 4;
+  bool bid = 5;
+  double size = 6;
+  double price = 7;
+  string timestamp = 8;
+  double originalSize = 9;
+  string status = 10;
+  double executedOrder = 11;
+  double executedSize = 12;
+  float meanMatchPrice = 13;
+}
+
+
+message MatchOrder{
+  string id = 1;
+  string user_id = 2;
+  string market = 3;
+  OrderType order_type = 4;
+  bool bid = 5;
+  double size = 6;
+  double price = 7;
+  string timestamp = 8;
+string parent_id = 9;
+double executedOrderPrice = 10;
+double executedSize = 11;
+float makerFee = 12;
+float takerFee = 13;
+}
+
+
+message TradeQuery{
+  string id = 1;
+  string user_id = 2;
+  string market = 3;
+  OrderType order_type = 4;
+  bool bid = 5;
+  double size = 6;
+  double price = 7;
+  string timestamp = 8;
+  string parent_id = 9;
+  double executedOrder = 10;
+  double executedSize = 11;
+  string order_id = 12;
+  string matched_order_id = 13;
+  Order order = 14;         
+  Order matched_order = 15;
+}
+
+
+message Trade {
+  string id = 1;
+  string order_id = 2;
+  string matched_order_id = 3;
+  double price = 4;
+  double size = 5;
+  Order order = 6;
+  Order matched_order = 7;
+  int64 timestamp = 8;
+}
+
+
+message Match {
+  string matched_order_id = 1;
+  double price = 2;
+  double size = 3;
+}
+
+
+message GetOrdersRequest {
+  string userId = 1;
+  string market = 2;
+}
+
+
+message GetOrdersResponse {
+  repeated Order asks = 1;
+  repeated Order bids = 2;
+  repeated MatchOrder MatchedOrder = 3;
+}
+
+
+message GetOrderBookRequest {
+  string market = 1;
+  string orderType = 2;
+}
+
+
+message OrderBookData {
+  double total_bid_volume = 1;
+  double total_ask_volume = 2;
+  repeated Order asks = 3;
+  repeated Order bids = 4;
+}
+
+
+message CancelOrderRequest {
+  string orderId = 1;
+}
+
+
+message CancelOrderResponse {
+  string message = 1;
+}
+
+
+message GetBestBidRequest {
+  string market = 1;
+}
+
+
+message GetBestAskRequest {
+  string market = 1;
+}
+
+
+message GetCandlesticksRequest {
+  string market = 1;
+  int64 interval = 2; // Interval in seconds
+  string start_time = 3; // Unix timestamp in seconds
+  string end_time = 4; // Unix timestamp in seconds
+}
+
+  
+message Candlestick {
+  string timestamp = 1; //// ISO 8601 string, e.g., "2024-12-08T00:00:00Z"
+  double open = 2;
+  double high = 3;
+  double low = 4;
+  double close = 5;
+  double volume = 6;
+}
+
+
+message MovingAverage {
+  string timestamp = 1; // // ISO 8601 string, e.g., "2024-12-08T00:00:00Z"
+  double value = 2;
+}
+
+message PriceStats {
+  double open = 1;
+  double high = 2;
+  double low = 3;
+  double close = 4;
+  double change = 5;
+  double amplitude = 6;
+ double volume = 7;  
+}
+
+message CandlestickResponse {
+  repeated Candlestick candlesticks = 1;
+  repeated MovingAverage ma9 = 2;
+  repeated MovingAverage ma200 = 3;
+  PriceStats stats = 4;
+}

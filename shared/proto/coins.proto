@@ -1,0 +1,156 @@
+syntax = "proto3";
+
+package coins;
+
+service coins_service {
+  rpc GetAllCoins(GetCoinsParams) returns (CoinsResponse);
+  rpc GetCoinDetail(CoinIdRequest) returns (CoinResponse);
+  rpc ArchiveCoin(ArchiveCoinParams)returns(CoinResponse);
+  rpc IsTransactionValid(CoinString)returns(IsTransactionValidResponse);
+  rpc CoinSupport(ListOfCoinSupportparams)returns(CoinSupportResponse);
+  rpc SyncCoinDetails(SyncCoinDetailsParams)returns(SyncCoinDetailsResponse);
+  rpc CreateCoin(CreateCoinPayload)returns(CreateCoinResponse);
+  rpc GetSymbolDetail(CoinSymbolRequest)returns(CoinResponse);
+}
+
+message CreateCoinResponse{
+  string response = 1;
+}
+
+message CreateCoinPayload{
+  string name = 1;
+  string symbol = 2;
+  string priceUsd = 3;
+  string coinId = 4;
+  string contractAddress = 5;
+  string descriptionId = 6;
+  string imageUrl = 7;
+  string blockchainSites = 8;
+  string platformDecimals = 9;
+  string platformContractAddress = 10;
+  string chain = 11;
+   float depositFee = 13;
+  float withdrawFee = 14;
+  float minDepositAmount= 15;
+  float minWithdrawAmount = 16;
+  float precision = 17;
+  string blockchainKey =  18;
+   string nameId = 19;
+  string bifurcation = 20;
+}
+
+message SyncCoinDetailsParams{
+  bool sync = 1;
+}
+
+message SyncCoinDetailsResponse{
+  string response = 1;
+}
+
+message ListOfCoinSupportparams{
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+message CoinSupportResponse {
+  repeated ParentCoin response = 1;
+}
+
+message ChildCoin {
+  string id = 1;
+  string quoteCoinId =2;
+  string baseCoinId =3;
+  string name =4;
+  string priceUsd =5;
+  string symbol = 6;
+}
+
+message ParentCoin {
+  string symbol =1;
+  string parentCoin = 2;
+  string id = 3;
+  string name = 4;
+  string price = 5;
+  repeated ChildCoin coins = 6;
+}
+
+message CoinSupport {
+ ParentCoin response = 1;
+}
+
+message CoinSupport1{
+  string parentCoin = 1;
+  string price = 2;
+  string id = 4;
+  repeated Coins coins = 3;
+}
+
+message Coins{
+  string priceUsd = 1;
+  string name = 2;
+  string symbol = 3;
+  string multiplier = 4;
+}
+
+message IsTransactionValidResponse{
+  bool isValid = 1;
+}
+
+message CoinString{
+  string coinString = 1;
+}
+message ArchiveCoinParams{
+string coinId = 1;
+}
+
+
+message GetCoinsParams {
+  int32 start = 1;
+  int32 limit = 2; 
+  string type = 3;
+}
+
+
+message CoinIdRequest {
+  string coin_id = 1;
+}
+
+message CoinSymbolRequest{
+  string symbol = 1;
+}
+
+
+message Coin {
+  string id = 1;
+  string coinId = 2;
+  string symbol = 3;
+  string name = 4; 
+  string priceUsd = 5;
+  string percentChange24h = 6; 
+  string marketCapUsd = 7;
+  float volume24 = 8; 
+  string nameId = 9;
+  string rank = 10;
+  string percentChange1h = 11;
+  string percentChange7d = 12;
+  string priceBtc = 13;
+  float volume24a = 14;
+  repeated QuoteCoin tradingGroupQuote = 15;
+}
+
+message QuoteCoin{
+  string id =1;
+  string name = 2;
+  string baseCoinId = 3;
+  string quoteCoinId = 4;
+}
+
+
+message CoinsResponse {
+  repeated Coin coins = 1;
+}
+
+
+message CoinResponse {
+  Coin coin = 1;
+}

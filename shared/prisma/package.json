@@ -1,0 +1,17 @@
+{
+  "name": "@rk/prisma",
+  "version": "1.0.0",
+  "main": "dist/prisma.service.js",
+  "types": "dist/prisma.service.d.ts",
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.7.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.7.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,123 @@
+syntax = "proto3";
+
+package wallet;
+
+
+service wallet_service{
+    rpc getWalletDetails(UserIdInfo) returns(UserWalletsInfo);
+    rpc deposit(Transaction)returns(DepositWalletResponse);
+    rpc withdraw(WithdrawTransaction)returns(WithdrawTransactionResponse);
+    rpc addWallet(AddWallet)returns(UserWalletInfo);
+    rpc balance(GetBalance) returns(UserWalletInfo);
+    rpc brokage(BrokageParams)returns(BrokageResponse);
+    rpc transferAmount(TransferAmount)returns(TransferAmountResponse);
+    rpc assetDeposit(Transaction)returns(UserWalletInfo);
+    rpc assetWithdraw(Transaction)returns(UserWalletInfo);
+}
+
+
+message TransferAmountResponse{
+    string message = 1;
+}
+
+message TransferAmount{
+    string fromWalletAddress  = 1;
+    string toWalletAddress= 2;
+    float amount = 3;
+}
+
+
+message BrokageParams{
+    bool bid = 1; 
+    string transType = 2;
+    float transactionAmount = 3;
+    string currency = 4; 
+    string userId  = 5;
+}
+
+
+message BrokageResponse{
+    bool isValidTransaction = 1; 
+    float  orderAmount = 2;
+    float brokrageAmount = 3;
+    string currency = 4;
+    string userWalletAddress = 5;
+}
+
+message UserIdInfo{
+    string userId = 1;
+}
+
+message UserWalletInfo{
+    string id = 1;
+    float maxBalance = 2;
+    string currency = 3;
+    string depositFee = 4;
+    string withdrawFee = 5;
+    string address = 6;
+    string legacyAddress = 7;
+    string tag = 8;
+    string type = 9;
+}
+
+message UserWalletsInfo{
+    repeated UserWalletInfo userWalletInfo = 1;
+}
+
+message Transaction{
+    string walletAddress = 1;
+    double amount = 2;
+    string operation = 3;
+    string orderId = 4;
+}
+
+
+message WithdrawTransaction{
+    string walletAddress = 1;
+    double amount = 2;
+    string operation = 3;
+    string beneficiaryId = 4;
+}
+
+
+message WithdrawTransactionResponse{
+    string id = 1;
+    string coinId = 2;
+    string currency = 3;
+    string status = 4;
+    float maxBalance = 5;
+    string address = 6;
+    string kind = 7;
+    string withdrawId = 8;
+    float withdrawFees = 9;
+    string operation = 10;
+    float withdrawAmount = 11;
+    string beneficiaryId = 12;
+}
+
+
+message AddWallet{
+    string userId = 1;
+    string currency = 2;
+    double amount = 3;
+    string kind = 4;
+}
+
+message GetBalance{
+    string userId = 1;
+    string currency = 2;
+}
+
+message DepositWalletResponse{
+    string id = 1;
+    string coinId = 2;
+    string currency = 3;
+    string status = 4;
+    float maxBalance = 5;
+    string address = 6;
+    string kind = 7;
+    string depositId = 8;
+    float depositAmount = 9;
+    float depositfee = 10;
+    string operation = 11;
+}

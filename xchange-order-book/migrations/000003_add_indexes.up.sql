@@ -1,0 +1,1 @@
+CREATE INDEX idx_orders_market_bid_price ON orders (market, bid, price, timestamp);

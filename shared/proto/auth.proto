@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package auth;
+
+service auth_service {
+  rpc FindOne (UserById) returns (User); 
+  rpc setup_mfa(MFAReq) returns (MFARes);
+  rpc verify_mfa(MFAVerifyReq) returns (MFAVerifyRes);
+  rpc login(LoginReq) returns (TokenRes);
+}
+
+message UserById {
+  string id = 1;
+}
+
+message MFAReq {
+  string email =1;
+}
+
+message MFARes {
+  string qrCodeUrl =1;
+  string asciiSecret =2;
+}
+
+
+message MFAVerifyReq {
+  string token =1;
+  string asciiSecret=2;
+}
+
+message MFAVerifyRes {
+  string isVerified =1;
+}
+
+message User {
+  string id = 1;
+  string firstName = 2;
+  string lastName = 3;
+  string email = 4;
+}
+
+message RegisterUserRequest {
+  string email = 1;
+  string password = 2;
+  string firstName = 3;
+  string lastName = 4;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message LoginReq {
+  string id =1 ;
+  string email = 2;
+}
+
+message AuthResponse {
+  string accessToken = 1;
+  string refreshToken = 2;
+  string userId = 3;
+}
+
+message TokenRes {
+  string accessToken = 1;
+}
+

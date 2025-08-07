@@ -1,0 +1,4 @@
+protoc --proto_path=shared/proto \
+       --go_out=. \
+       --go-grpc_out=. \
+       shared/proto/order.proto

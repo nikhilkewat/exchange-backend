@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package liquidity;
+
+service LiquidityService {
+  rpc PlaceOrder (OrderRequest) returns (OrderResponse);
+  rpc GetOrderBook (MarketPair) returns (OrderBookResponse);
+}
+
+message OrderRequest {
+  string userId = 1;
+  string pair = 2;
+  string side = 3; // BUY or SELL
+  double price = 4;
+  double amount = 5;
+}
+
+message OrderResponse {
+  bool success = 1;
+  string orderId = 2;
+}
+
+message MarketPair {
+  string pair = 1;
+}
+
+message OrderBookResponse {
+  repeated Order bids = 1;
+  repeated Order asks = 2;
+}
+
+message Order {
+  string orderId = 1;
+  double price = 2;
+  double amount = 3;
+}

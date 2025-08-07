@@ -1,0 +1,1 @@
+DROP INDEX idx_orders_market_bid_price;

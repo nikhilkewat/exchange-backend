@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package websocket;
+
+service socket_service {
+  rpc SendNotification (NotificationRequest) returns (Ack);
+}
+
+message NotificationRequest {
+  string type = 1;
+  string message = 2;
+}
+
+message Ack {
+  bool success = 1;
+}
